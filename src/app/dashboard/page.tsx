@@ -4,6 +4,7 @@ import { db } from "@/lib/db"
 import { SESSION_COOKIE, readToken } from "@/lib/session"
 import SignOut from "./sign-out"
 import FullStats from "./full"
+import ShareListening from "./share-listening"
 import Brand from "../brand"
 
 export const dynamic = "force-dynamic"
@@ -38,7 +39,11 @@ export default async function Dashboard() {
         )}
         {profile.display_name}
       </h1>
-      <p className="lede">Everything the player has recorded for you.</p>
+      <p className="lede">
+        Everything the player has recorded for you. <a href="/people">Find people</a> and see what they are listening to.
+      </p>
+
+      <ShareListening />
 
       <FullStats />
 
