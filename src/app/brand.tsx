@@ -5,7 +5,8 @@ import Link from "next/link"
 export default function Brand() {
   return (
     <Link href="/" className="brand">
-      <Image src="/noctorium.png" alt="" width={34} height={34} className="logo" priority />
+      {/* Made for 32 pixels: the 512 one shrunk by the browser fades the mark's thin lines. */}
+      <Image src="/mark-32.png" alt="" width={32} height={32} className="logo" priority />
       Noctorium
     </Link>
   )
