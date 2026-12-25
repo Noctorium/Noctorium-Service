@@ -86,6 +86,9 @@ export function readNowPlaying(value: unknown): NowPlaying | null {
   }
 }
 
+/** A Listen Together room's code, as its server writes them; null for anything else. */
+export const readRoom = (value: unknown): string | null => (typeof value === "string" && /^[A-Z0-9]{6}$/.test(value) ? value : null)
+
 /** Whether a request comes from one of Noctorium's own servers: `Authorization: Bearer RPC_SECRET`. */
 export function fromNoctoriumServer(request: Request): boolean {
   const given = Buffer.from(request.headers.get("authorization") ?? "")

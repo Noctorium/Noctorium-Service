@@ -44,3 +44,9 @@ test("only a request carrying RPC_SECRET counts as one of Noctorium's servers", 
   assert.equal(fromNoctoriumServer(asking("Bearer not-the-secret")), false)
   assert.equal(fromNoctoriumServer(asking()), false)
 })
+
+test("a room is six letters and digits, or none", async () => {
+  const { readRoom } = await load()
+  assert.equal(readRoom("ABC234"), "ABC234")
+  for (const wrong of [undefined, null, 5, "", "abc234", "ABC2345", "ABC-23"]) assert.equal(readRoom(wrong), null)
+})

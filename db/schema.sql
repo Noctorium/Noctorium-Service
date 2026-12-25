@@ -137,3 +137,8 @@ CREATE TABLE IF NOT EXISTS now_playing (
     track       JSONB       NOT NULL,
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Made by the account server too, whose they are (see its schema.sql): whether friends see what is played now, and the
+-- Listen Together room it is played in, which only they are told.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS friends_activity BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE now_playing ADD COLUMN IF NOT EXISTS room TEXT;
